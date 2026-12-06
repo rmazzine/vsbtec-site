@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="VSB Technologies — consultoria tecnológica em Nova Friburgo, RJ. Chatbots, ciência de dados aplicada, transformação digital e aquisição de créditos educacionais." />
+    <link rel="icon" href="data:," />
+    <title>VSB Technologies — Consultoria tecnológica</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f6f7f5;
+        --surface: #ffffff;
+        --ink: #17251f;
+        --ink-soft: #47564f;
+        --line: #dde3de;
+        --accent: #0d6e5f;
+        --accent-strong: #095647;
+        --accent-ink: #ffffff;
+        --hero-bg: #10231e;
+        --hero-ink: #eef4f1;
+        --hero-soft: #b9cdc5;
+        --radius: 10px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0d1311;
+          --surface: #151d1a;
+          --ink: #e8efec;
+          --ink-soft: #a7b6b0;
+          --line: #26332e;
+          --accent: #3cb79f;
+          --accent-strong: #5cc9b2;
+          --accent-ink: #0b1512;
+          --hero-bg: #0a1a16;
+          --hero-ink: #eef4f1;
+          --hero-soft: #a9c2b9;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+      }
+      h1, h2, h3 { font-family: "Archivo", "Public Sans", system-ui, sans-serif; line-height: 1.15; margin: 0; }
+      a { color: var(--accent); }
+      .wrap { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+
+      /* Top bar */
+      .topbar {
+        position: sticky; top: 0; z-index: 10;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar .wrap {
+        display: flex; align-items: center; justify-content: space-between;
+        min-height: 64px; gap: 16px;
+      }
+      .brand { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 1.15rem; letter-spacing: -0.01em; color: var(--ink); text-decoration: none; white-space: nowrap; }
+      @media (max-width: 480px) {
+        .brand { font-size: 1.02rem; }
+        .topbar nav a { padding: 10px 9px; font-size: 0.9rem; }
+        .topbar .wrap { padding: 0 16px; }
+      }
+      .brand span { color: var(--accent); }
+      .topbar nav { display: flex; gap: 4px; }
+      .topbar nav a {
+        color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem;
+        padding: 10px 14px; min-height: 40px; display: inline-flex; align-items: center; border-radius: 6px;
+      }
+      .topbar nav a:hover { background: var(--surface); color: var(--accent-strong); }
+
+      /* Hero */
+      .hero { background: var(--hero-bg); color: var(--hero-ink); }
+      .hero .wrap { padding: 84px 24px 76px; }
+      .hero .local {
+        font-size: 0.85rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+        color: var(--hero-soft); margin: 0 0 22px;
+      }
+      .hero h1 { font-size: clamp(2.1rem, 5.2vw, 3.4rem); font-weight: 800; letter-spacing: -0.02em; max-width: 16em; }
+      .hero h1 em { font-style: normal; color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .hero h1 em { color: #5cc9b2; } }
+      .hero p.lead { color: var(--hero-soft); font-size: 1.15rem; max-width: 34em; margin: 22px 0 34px; }
+      .hero .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-height: 48px; padding: 12px 24px; border-radius: 8px;
+        font-weight: 600; font-size: 1rem; text-decoration: none;
+      }
+      .btn-primary { background: var(--accent); color: var(--accent-ink); }
+      .btn-primary:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn-primary:hover { background: #5cc9b2; } }
+      .btn-ghost { border: 1px solid var(--hero-soft); color: var(--hero-ink); }
+      .btn-ghost:hover { border-color: var(--hero-ink); }
+
+      /* Sections */
+      section { padding: 72px 0; }
+      .section-head { max-width: 40em; margin-bottom: 40px; }
+      .section-head h2 { font-size: clamp(1.6rem, 3.4vw, 2.1rem); font-weight: 700; letter-spacing: -0.015em; }
+      .section-head p { color: var(--ink-soft); margin: 12px 0 0; }
+
+      .services { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .service {
+        background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 30px 28px;
+      }
+      .service .num {
+        font-family: "Archivo", sans-serif; font-weight: 700; font-size: 0.85rem;
+        color: var(--accent); letter-spacing: 0.08em;
+      }
+      .service h3 { font-size: 1.25rem; font-weight: 700; margin: 10px 0 10px; }
+      .service p { color: var(--ink-soft); margin: 0; font-size: 0.98rem; }
+      @media (max-width: 720px) { .services { grid-template-columns: 1fr; } }
+
+      /* Contact */
+      .contact-band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+      .contact-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 44px; }
+      @media (max-width: 720px) { .contact-grid { grid-template-columns: 1fr; gap: 28px; } }
+      .contact-item { margin-bottom: 26px; }
+      .contact-item:last-child { margin-bottom: 0; }
+      .contact-item .label {
+        font-size: 0.8rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+        color: var(--ink-soft); margin: 0 0 6px;
+      }
+      .contact-item .value { font-size: 1.08rem; font-weight: 500; margin: 0; }
+      .contact-item a { text-decoration: none; }
+      .contact-item a:hover { text-decoration: underline; }
+      .contact-actions { display: flex; flex-direction: column; gap: 12px; align-content: start; }
+      .contact-actions .btn { width: 100%; }
+      .btn-whats { background: var(--accent); color: var(--accent-ink); }
+      .btn-whats:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: dark) { .btn-whats:hover { background: #5cc9b2; } }
+      .btn-outline { border: 1px solid var(--line); color: var(--ink); background: var(--bg); }
+      .btn-outline:hover { border-color: var(--accent); color: var(--accent-strong); }
+
+      footer { padding: 34px 0 44px; color: var(--ink-soft); font-size: 0.9rem; }
+      footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: space-between; }
+      footer p { margin: 0; }
+      footer .legal { width: 100%; margin-top: 10px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#">VSB <span>Technologies</span></a>
+        <nav aria-label="Navegação principal">
+          <a href="#servicos">Serviços</a>
+          <a href="#contato">Contato</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="wrap">
+          <p class="local">Consultoria tecnológica · Nova Friburgo, RJ</p>
+          <h1>Inspirando <em>inovação</em> para pequenas e médias empresas</h1>
+          <p class="lead">Soluções de software personalizadas e consultoria em transformação digital para empresas que querem usar tecnologia de forma prática e efetiva.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="mailto:contato@vsbtec.com">Fale conosco</a>
+            <a class="btn btn-ghost" href="#servicos">Veja nossos serviços</a>
+          </div>
+        </div>
+      </div>
+
+      <section id="servicos">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Serviços</h2>
+            <p>Quatro frentes de trabalho, um mesmo objetivo: tecnologia que resolve problemas reais do seu negócio.</p>
+          </div>
+          <div class="services">
+            <article class="service">
+              <p class="num">01</p>
+              <h3>Desenvolvimento de chatbots</h3>
+              <p>Sua empresa precisa de soluções efetivas na automação da comunicação com clientes? Desenvolvemos chatbots personalizáveis de acordo com o seu tipo de negócio e o seu objetivo.</p>
+            </article>
+            <article class="service">
+              <p class="num">02</p>
+              <h3>Ciência de dados aplicada</h3>
+              <p>A ciência de dados é uma ferramenta poderosa na análise e na tomada de decisões das empresas modernas. A identificação de padrões pode auxiliar na redução de custos, na otimização de processos e no aumento de ganhos. Nossa equipe é especializada nas metodologias mais avançadas da área, utilizando tecnologias como TensorFlow, PyTorch, XGBoost e MLOps para desenvolver soluções de IA efetivas para o seu desafio.</p>
+            </article>
+            <article class="service">
+              <p class="num">03</p>
+              <h3>Consultoria em transformação digital</h3>
+              <p>A tecnologia da informação é fundamental para os negócios de hoje — mas a grande variedade de soluções pode confundir ou até impedir o uso de seu pleno potencial. Nossa equipe está preparada para guiar sua empresa na implementação de soluções tecnológicas que contribuam para o desenvolvimento do seu negócio.</p>
+            </article>
+            <article class="service">
+              <p class="num">04</p>
+              <h3>Aquisição de créditos educacionais</h3>
+              <p>Instituições de ensino muitas vezes enfrentam desafios ao lidar com ex-alunos inadimplentes, o que pode afetar negativamente suas finanças. Por meio de um contrato de cessão de créditos, após a análise dos documentos, pagamos à vista um valor a combinar por esses créditos — uma oportunidade para sua escola aumentar o caixa.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato" class="contact-band">
+        <div class="wrap">
+          <div class="section-head">
+            <h2>Contato</h2>
+            <p>Entre em contato para conversar sobre o seu projeto ou tirar dúvidas sobre os serviços.</p>
+          </div>
+          <div class="contact-grid">
+            <div>
+              <div class="contact-item">
+                <p class="label">Endereço</p>
+                <p class="value">Rua Moisés Amélio, 17 — Loja 309, Parte 514<br />Nova Friburgo · Rio de Janeiro</p>
+              </div>
+              <div class="contact-item">
+                <p class="label">E-mail</p>
+                <p class="value"><a href="mailto:contato@vsbtec.com">contato@vsbtec.com</a></p>
+              </div>
+              <div class="contact-item">
+                <p class="label">Telefone</p>
+                <p class="value"><a href="tel:+552299852622">(22) 9985-2622</a></p>
+              </div>
+            </div>
+            <div class="contact-actions">
+              <a class="btn btn-whats" href="https://wa.me/552299852622" target="_blank" rel="noopener">Conversar no WhatsApp</a>
+              <a class="btn btn-outline" href="mailto:contato@vsbtec.com">Enviar e-mail</a>
+              <a class="btn btn-outline" href="https://www.google.com/maps/search/?api=1&amp;query=Rua+Mois%C3%A9s+Am%C3%A9lio+17+Nova+Friburgo+RJ" target="_blank" rel="noopener">Ver no mapa</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p><strong>VSB Technologies</strong> — Consultoria tecnológica</p>
+        <p>Nova Friburgo · RJ · Brasil</p>
+        <p class="legal">VSB Serviços de Informação e Tecnologia Ltda — CNPJ 36.997.903/0001-36</p>
+      </div>
+    </footer>
+  </body>
+</html>
